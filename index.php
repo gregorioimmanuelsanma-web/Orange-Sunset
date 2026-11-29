@@ -124,7 +124,6 @@ if (isset($_SESSION['login'])) {
         FROM transaksi t WHERE $where_tgl");
     $sum = mysqli_fetch_assoc($q_sum);
 
-    // Join transaksi dengan detail_transaksi
     $q_riwayat = mysqli_query($conn, "SELECT t.*, 
         GROUP_CONCAT(CONCAT(d.nama_pesanan, ' (', d.qty, 'x)') SEPARATOR ', ') AS rincian
         FROM transaksi t
@@ -492,7 +491,11 @@ $tab_aktif = $_GET['tab'] ?? 'dashboard';
         </main>
     </div>
 
-    <script src="script.js"></script>
+    <script>
+      const SERI_DB = <?= json_encode($arr_seri); ?>;
+      const VARIAN_DB = <?= json_encode($arr_varian); ?>;
+    </script>
+    <script src="script.js?v=<?= time(); ?>"></script>
 <?php endif; ?>
 </body>
 </html>
